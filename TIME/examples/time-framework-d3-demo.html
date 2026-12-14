@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linked.Archi TIME Framework — D3 Demo (Ontology-based Example)</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121926;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --grid: #2b3645;
+      --border: #223041;
+      --chip: #182234;
+      --link: #7dd3fc;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --info: #60a5fa;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(18,25,38,0.95), rgba(11,15,20,0.95));
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+    }
+    header p {
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 1100px;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    main {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+      padding: 14px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card .hd {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card .hd h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+    }
+    .card .bd {
+      padding: 12px 14px 14px 14px;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      user-select: none;
+    }
+    .pill input { transform: translateY(1px); }
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    #chartWrap {
+      padding: 10px;
+    }
+    svg {
+      width: 100%;
+      height: 560px;
+      display: block;
+      background: rgba(0,0,0,0.12);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .axis text { fill: var(--muted); font-size: 11px; }
+    .axis path, .axis line { stroke: var(--grid); }
+    .grid line { stroke: var(--grid); stroke-dasharray: 2 4; }
+    .quadrant-label {
+      font-size: 12px;
+      fill: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      opacity: 0.9;
+    }
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .legend-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.10);
+      font-size: 12px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 8px;
+      vertical-align: top;
+    }
+    th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    tr:hover td {
+      background: rgba(255,255,255,0.03);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.15);
+      margin-right: 6px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      background: rgba(18,25,38,0.98);
+      border: 1px solid rgba(125,211,252,0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 120ms ease, transform 120ms ease;
+      font-size: 12px;
+    }
+    .tooltip strong { font-size: 13px; }
+    .tooltip .muted { color: var(--muted); }
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kpi .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(0,0,0,0.10);
+      padding: 10px;
+    }
+    .kpi .box .v {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .kpi .box .l {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.15);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: rgba(125,211,252,0.40); }
+    details {
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    pre {
+      background: rgba(0,0,0,0.20);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      overflow: auto;
+      font-size: 11px;
+      color: #d1d7de;
+    }
+    @media (max-width: 1080px) {
+      main { grid-template-columns: 1fr; }
+      svg { height: 520px; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>Linked.Archi TIME Framework — D3.js Example View</h1>
+  <p>
+    This is a self-contained demo that visualizes an <strong>example RDF/OWL dataset</strong> modeled with the
+    <code>https://meta.linked.archi/time-framework/onto#</code> ontology module. It renders a TIME 2×2 matrix
+    (Functional Fit vs Technical Fit) and plots one point per application (latest assessment).
+  </p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="hd">
+      <h2>TIME matrix (Functional Fit × Technical Fit)</h2>
+      <div class="row">
+        <button class="btn" id="btnReset">Reset filters</button>
+        <button class="btn" id="btnDownload">Download example JSON-LD</button>
+      </div>
+    </div>
+    <div class="bd">
+      <div class="row" id="filters"></div>
+      <div id="chartWrap">
+        <svg id="chart" aria-label="TIME matrix chart"></svg>
+      </div>
+
+      <div class="legend" id="legend"></div>
+
+      <details>
+        <summary>Show example dataset (JSON-LD) embedded in this page</summary>
+        <pre id="jsonldPre"></pre>
+      </details>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd">
+      <h2>Portfolio summary and drill-down</h2>
+      <div class="small">Click a point to highlight it in the table.</div>
+    </div>
+    <div class="bd">
+      <div class="kpi" id="kpis"></div>
+
+      <div style="margin-top: 12px;">
+        <table id="appTable">
+          <thead>
+            <tr>
+              <th>Application</th>
+              <th>Disposition</th>
+              <th>Fit (F/T)</th>
+              <th>Assessment</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary>Ontology module</summary>
+        <div class="small">
+          Ontology IRI: <code>https://meta.linked.archi/time-framework/onto#</code><br/>
+          Example uses: <code>timefw:Application</code>, <code>timefw:FitAssessment</code>, <code>timefw:timeDisposition</code>,
+          <code>timefw:functionalFitScore</code>, <code>timefw:technicalFitScore</code>.
+        </div>
+      </details>
+    </div>
+  </aside>
+</main>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script type="application/ld+json" id="jsonld">
+{
+  "@context": {
+    "timefw": "https://meta.linked.archi/time-framework/onto#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+    "ex": "https://example.org/id/",
+    "label": "rdfs:label",
+    "type": "@type",
+    "id": "@id"
+  },
+  "@graph": [
+    {
+      "@id": "ex:Model_Time_1to5_High4",
+      "@type": "timefw:TimeAssessmentModel",
+      "label": "TIME scoring model (1..5, HIGH >= 4)",
+      "timefw:scaleMin": 1,
+      "timefw:scaleMax": 5,
+      "timefw:highThreshold": 4
+    },
+    {
+      "@id": "ex:JordanSmith",
+      "@type": "timefw:Person",
+      "label": "Jordan Smith",
+      "timefw:email": "jordan.smith@example.org"
+    },
+    {
+      "@id": "ex:PriyaNair",
+      "@type": "timefw:Person",
+      "label": "Priya Nair",
+      "timefw:email": "priya.nair@example.org"
+    },
+    {
+      "@id": "ex:AndreMuller",
+      "@type": "timefw:Person",
+      "label": "Andr\u00e9 M\u00fcller",
+      "timefw:email": "andre.muller@example.org"
+    },
+    {
+      "@id": "ex:Cap_CRM",
+      "@type": "timefw:BusinessCapability",
+      "label": "Customer Relationship Management"
+    },
+    {
+      "@id": "ex:Cap_Finance",
+      "@type": "timefw:BusinessCapability",
+      "label": "Financial Management"
+    },
+    {
+      "@id": "ex:Cap_HR",
+      "@type": "timefw:BusinessCapability",
+      "label": "Human Resources"
+    },
+    {
+      "@id": "ex:Cap_Analytics",
+      "@type": "timefw:BusinessCapability",
+      "label": "Analytics & Reporting"
+    },
+    {
+      "@id": "ex:Cap_Collab",
+      "@type": "timefw:BusinessCapability",
+      "label": "Collaboration & Messaging"
+    },
+    {
+      "@id": "ex:Tech_OracleDB",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Oracle Database"
+    },
+    {
+      "@id": "ex:Tech_Kafka",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Apache Kafka"
+    },
+    {
+      "@id": "ex:Tech_SAP_S4",
+      "@type": "timefw:TechnologyComponent",
+      "label": "SAP S/4HANA"
+    },
+    {
+      "@id": "ex:Tech_M365",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Microsoft 365"
+    },
+    {
+      "@id": "ex:App_LegacyCRM",
+      "@type": "timefw:Application",
+      "label": "Legacy CRM",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_CRM"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_LegacyCRM_2025_12_01"
+      ]
+    },
+    {
+      "@id": "ex:App_FinanceERP",
+      "@type": "timefw:Application",
+      "label": "Finance ERP",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Finance"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_SAP_S4"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_FinanceERP_2025_11_15"
+      ]
+    },
+    {
+      "@id": "ex:App_DocumentArchive",
+      "@type": "timefw:Application",
+      "label": "Document Archive",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Collab"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_M365"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_DocumentArchive_2025_10_10"
+      ]
+    },
+    {
+      "@id": "ex:App_OldHRPortal",
+      "@type": "timefw:Application",
+      "label": "Old HR Portal",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_HR"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_OldHRPortal_2025_09_30"
+      ]
+    },
+    {
+      "@id": "ex:App_DataWarehouse",
+      "@type": "timefw:Application",
+      "label": "Enterprise Data Warehouse",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_DataWarehouse_2025_12_20"
+      ]
+    },
+    {
+      "@id": "ex:App_ReportingTool",
+      "@type": "timefw:Application",
+      "label": "Legacy Reporting Tool",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_ReportingTool_2025_08_18"
+      ]
+    },
+    {
+      "@id": "ex:App_IntegrationBroker",
+      "@type": "timefw:Application",
+      "label": "Integration Broker",
+      "timefw:businessOwner": "ex:PriyaNair",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics",
+        "ex:Cap_CRM"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_Kafka"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_IntegrationBroker_2025_12_05"
+      ]
+    },
+    {
+      "@id": "ex:App_EmailGateway",
+      "@type": "timefw:Application",
+      "label": "Email Gateway",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Collab"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_M365"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_EmailGateway_2025_11_01"
+      ]
+    },
+    {
+      "@id": "ex:Assess_LegacyCRM_2025_12_01",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_LegacyCRM",
+      "timefw:assessmentDate": "2025-12-01",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Migrate",
+      "timefw:rationale": "Business-critical CRM, but platform is end-of-life and operational risk is high.",
+      "timefw:hasEvidence": [
+        "ex:Ev_CRM_VendorEOL"
+      ]
+    },
+    {
+      "@id": "ex:Ev_CRM_VendorEOL",
+      "@type": "timefw:Evidence",
+      "label": "Vendor EOL notice",
+      "timefw:evidenceType": "timefw:VendorRoadmap",
+      "timefw:referenceURI": "https://example.org/evidence/vendor-eol-crm",
+      "timefw:sourceSystem": "Vendor Portal"
+    },
+    {
+      "@id": "ex:Assess_FinanceERP_2025_11_15",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_FinanceERP",
+      "timefw:assessmentDate": "2025-11-15",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 5,
+      "timefw:technicalFitScore": 5,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Invest",
+      "timefw:rationale": "Strategic core system with strong vendor support and stable operations."
+    },
+    {
+      "@id": "ex:Assess_DocumentArchive_2025_10_10",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_DocumentArchive",
+      "timefw:assessmentDate": "2025-10-10",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 2,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 4,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Tolerate",
+      "timefw:rationale": "Technically modern and low-risk, but usage is limited; avoid further customization."
+    },
+    {
+      "@id": "ex:Assess_OldHRPortal_2025_09_30",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_OldHRPortal",
+      "timefw:assessmentDate": "2025-09-30",
+      "timefw:assessor": "ex:AndreMuller",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 2,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Eliminate",
+      "timefw:rationale": "Low adoption and poor technical posture; plan retirement and data migration.",
+      "timefw:hasEvidence": [
+        "ex:Ev_HR_UsageMetrics"
+      ]
+    },
+    {
+      "@id": "ex:Ev_HR_UsageMetrics",
+      "@type": "timefw:Evidence",
+      "label": "Usage metrics dashboard",
+      "timefw:evidenceType": "timefw:OperationsMetrics",
+      "timefw:referenceURI": "https://example.org/evidence/hr-usage-metrics",
+      "timefw:sourceSystem": "Observability"
+    },
+    {
+      "@id": "ex:Assess_DataWarehouse_2025_12_20",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_DataWarehouse",
+      "timefw:assessmentDate": "2025-12-20",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Invest",
+      "timefw:rationale": "Enables enterprise analytics; technical posture is strong, but cost requires optimization focus."
+    },
+    {
+      "@id": "ex:Assess_ReportingTool_2025_08_18",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_ReportingTool",
+      "timefw:assessmentDate": "2025-08-18",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 3,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Eliminate",
+      "timefw:rationale": "Overlaps with EDW capability; weak supportability; retire after migration to standard BI stack."
+    },
+    {
+      "@id": "ex:Assess_IntegrationBroker_2025_12_05",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_IntegrationBroker",
+      "timefw:assessmentDate": "2025-12-05",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 3,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Migrate",
+      "timefw:rationale": "High business dependency; reliability concerns and scaling constraints; replatform to managed integration.",
+      "timefw:hasEvidence": [
+        "ex:Ev_Int_Incidents"
+      ]
+    },
+    {
+      "@id": "ex:Ev_Int_Incidents",
+      "@type": "timefw:Evidence",
+      "label": "Incident trend report",
+      "timefw:evidenceType": "timefw:OperationsMetrics",
+      "timefw:referenceURI": "https://example.org/evidence/integration-incidents",
+      "timefw:sourceSystem": "ITSM"
+    },
+    {
+      "@id": "ex:Assess_EmailGateway_2025_11_01",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_EmailGateway",
+      "timefw:assessmentDate": "2025-11-01",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 3,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 4,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Tolerate",
+      "timefw:rationale": "Technically stable; functional differentiation is limited due to standard M365 features."
+    }
+  ]
+}
+</script>
+
+<script>
+(function() {
+  // -----------------------------
+  // Load JSON-LD (already embedded)
+  // -----------------------------
+  const jsonldText = document.getElementById("jsonld").textContent;
+  const dataset = JSON.parse(jsonldText);
+  document.getElementById("jsonldPre").textContent = jsonldText;
+
+  const graph = dataset["@graph"] || [];
+
+  // Index resources by @id for easy lookup
+  const byId = new Map(graph.map(x => [x["@id"], x]));
+
+  function asArray(v) {
+    if (v === undefined || v === null) return [];
+    return Array.isArray(v) ? v : [v];
+  }
+
+  function labelOf(id) {
+    const o = byId.get(id);
+    return o?.label || o?.["rdfs:label"] || (id ? id.split(":").pop() : "");
+  }
+
+  function dateOf(assess) {
+    const d = assess["timefw:assessmentDate"];
+    return d ? new Date(d) : new Date("1970-01-01");
+  }
+
+  // Get the scoring model threshold (default to 4 if not present)
+  const model = byId.get("ex:Model_Time_1to5_High4");
+  const highThreshold = model?.["timefw:highThreshold"] ?? 4;
+  const scaleMin = model?.["timefw:scaleMin"] ?? 1;
+  const scaleMax = model?.["timefw:scaleMax"] ?? 5;
+
+  // Extract application points (latest assessment per app)
+  const applications = graph.filter(x => (x["@type"] === "timefw:Application"));
+  const points = applications.map(app => {
+    const assessmentIds = asArray(app["timefw:hasFitAssessment"]);
+    const assessments = assessmentIds
+      .map(id => byId.get(id))
+      .filter(Boolean)
+      .sort((a,b) => dateOf(b) - dateOf(a));
+    const latest = assessments[0];
+    const functional = latest?.["timefw:functionalFitScore"];
+    const technical  = latest?.["timefw:technicalFitScore"];
+    const cost       = latest?.["timefw:costFitScore"];
+    const dispositionIri = latest?.["timefw:timeDisposition"];
+    const disposition = dispositionIri ? dispositionIri.split(":").pop() : "Unknown";
+
+    const owners = {
+      businessOwner: app["timefw:businessOwner"],
+      itOwner: app["timefw:itOwner"]
+    };
+
+    const capabilityIds = asArray(app["timefw:supportsCapability"]);
+    const techIds = asArray(app["timefw:usesTechnologyComponent"]);
+
+    const evidenceIds = latest ? asArray(latest["timefw:hasEvidence"]) : [];
+    const evidences = evidenceIds.map(id => byId.get(id)).filter(Boolean);
+
+    return {
+      id: app["@id"],
+      label: app.label || labelOf(app["@id"]),
+      functional,
+      technical,
+      cost,
+      disposition,
+      dispositionIri,
+      assessmentId: latest?.["@id"],
+      assessmentDate: latest?.["timefw:assessmentDate"] || null,
+      rationale: latest?.["timefw:rationale"] || "",
+      assessor: latest?.["timefw:assessor"] || null,
+      owners,
+      capabilities: capabilityIds.map(labelOf),
+      tech: techIds.map(labelOf),
+      evidences: evidences.map(ev => ({
+        id: ev["@id"],
+        label: ev.label || labelOf(ev["@id"]),
+        type: ev["timefw:evidenceType"] ? ev["timefw:evidenceType"].split(":").pop() : "",
+        ref: ev["timefw:referenceURI"] || null,
+        source: ev["timefw:sourceSystem"] || null
+      }))
+    };
+  }).filter(p => Number.isFinite(p.functional) && Number.isFinite(p.technical));
+
+  // -----------------------------
+  // Disposition colors (simple mapping)
+  // -----------------------------
+  const color = (d) => {
+    switch ((d || "").toLowerCase()) {
+      case "invest": return "var(--ok)";
+      case "migrate": return "var(--warn)";
+      case "tolerate": return "var(--info)";
+      case "eliminate": return "var(--danger)";
+      default: return "var(--muted)";
+    }
+  };
+
+  // -----------------------------
+  // Filters UI
+  // -----------------------------
+  const dispositions = Array.from(new Set(points.map(p => p.disposition))).sort();
+  const active = new Set(dispositions);
+
+  const filtersDiv = d3.select("#filters");
+  filtersDiv.append("span").attr("class","small").text("Filter by TIME disposition:");
+
+  dispositions.forEach(d => {
+    const pill = filtersDiv.append("label").attr("class","pill");
+    pill.append("input")
+      .attr("type","checkbox")
+      .attr("checked", true)
+      .on("change", function() {
+        if (this.checked) active.add(d); else active.delete(d);
+        render();
+      });
+    pill.append("span").text(d);
+  });
+
+  d3.select("#btnReset").on("click", () => {
+    active.clear();
+    dispositions.forEach(d => active.add(d));
+    filtersDiv.selectAll("input").property("checked", true);
+    render();
+  });
+
+  d3.select("#btnDownload").on("click", () => {
+    const blob = new Blob([jsonldText], {type: "application/ld+json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "time-framework-example-data.jsonld";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // Legend
+  const legend = d3.select("#legend");
+  function renderLegend() {
+    legend.html("");
+    dispositions.forEach(d => {
+      const item = legend.append("div").attr("class","legend-item");
+      item.append("span").attr("class","swatch").style("background", color(d));
+      item.append("div").html(`<strong>${d}</strong><div class="small">Shown: ${active.has(d) ? "Yes" : "No"}</div>`);
+    });
+  }
+
+  // -----------------------------
+  // Chart setup
+  // -----------------------------
+  const svg = d3.select("#chart");
+  const tooltip = d3.select("#tooltip");
+
+  function quadrantOf(f, t) {
+    const fHigh = f >= highThreshold;
+    const tHigh = t >= highThreshold;
+    if (fHigh && tHigh) return "INVEST";
+    if (fHigh && !tHigh) return "MIGRATE";
+    if (!fHigh && tHigh) return "TOLERATE";
+    return "ELIMINATE";
+  }
+
+  function showTooltip(event, p) {
+    const evHtml = (p.evidences || []).map(ev => {
+      const ref = ev.ref ? `<a href="${ev.ref}" target="_blank" rel="noreferrer">${ev.label}</a>` : ev.label;
+      const meta = [ev.type, ev.source].filter(Boolean).join(" · ");
+      return `<div class="muted">• ${ref}${meta ? ` <span class="muted">(${meta})</span>` : ""}</div>`;
+    }).join("");
+
+    const caps = (p.capabilities || []).map(c => `<span class="tag">${c}</span>`).join("");
+    const techs = (p.tech || []).map(t => `<span class="tag">${t}</span>`).join("");
+
+    const bo = p.owners.businessOwner ? labelOf(p.owners.businessOwner) : "—";
+    const io = p.owners.itOwner ? labelOf(p.owners.itOwner) : "—";
+    const as = p.assessor ? labelOf(p.assessor) : "—";
+
+    tooltip.html(`
+      <div><strong>${p.label}</strong></div>
+      <div class="muted">${p.disposition} (computed quadrant: ${quadrantOf(p.functional, p.technical)})</div>
+      <div style="margin-top:6px;">
+        <div><span class="muted">Assessment:</span> ${p.assessmentDate || "—"}</div>
+        <div><span class="muted">Assessor:</span> ${as}</div>
+        <div><span class="muted">Business owner:</span> ${bo}</div>
+        <div><span class="muted">IT owner:</span> ${io}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div><span class="muted">Functional fit:</span> ${p.functional} / ${scaleMax}</div>
+        <div><span class="muted">Technical fit:</span> ${p.technical} / ${scaleMax}</div>
+        <div><span class="muted">Cost fit:</span> ${(p.cost ?? "—")} / ${scaleMax}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="muted">Capabilities</div>
+        <div>${caps || "<span class='muted'>—</span>"}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="muted">Technology</div>
+        <div>${techs || "<span class='muted'>—</span>"}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="muted">Rationale</div>
+        <div>${p.rationale ? p.rationale : "<span class='muted'>—</span>"}</div>
+      </div>
+      <div style="margin-top:8px;">
+        <div class="muted">Evidence</div>
+        <div>${evHtml || "<span class='muted'>—</span>"}</div>
+      </div>
+    `);
+
+    tooltip.style("opacity", 1).style("transform", "translateY(0px)");
+    moveTooltip(event);
+  }
+
+  function moveTooltip(event) {
+    const pad = 14;
+    const w = tooltip.node().offsetWidth;
+    const h = tooltip.node().offsetHeight;
+
+    let x = event.clientX + 16;
+    let y = event.clientY + 16;
+
+    if (x + w + pad > window.innerWidth) x = event.clientX - w - 16;
+    if (y + h + pad > window.innerHeight) y = event.clientY - h - 16;
+
+    tooltip.style("left", x + "px").style("top", y + "px");
+  }
+
+  function hideTooltip() {
+    tooltip.style("opacity", 0).style("transform", "translateY(6px)");
+  }
+
+  // -----------------------------
+  // Table rendering
+  // -----------------------------
+  const tbody = d3.select("#appTable tbody");
+
+  function renderTable(filteredPoints, selectedId = null) {
+    tbody.html("");
+    const rows = tbody.selectAll("tr")
+      .data(filteredPoints, d => d.id)
+      .enter()
+      .append("tr")
+      .style("outline", d => (d.id === selectedId ? "2px solid rgba(125,211,252,0.6)" : "none"))
+      .style("outline-offset", "-2px");
+
+    rows.append("td").html(d => `<strong>${d.label}</strong><div class="small muted">${d.id}</div>`);
+    rows.append("td").html(d => `<span class="tag" style="border-color: rgba(255,255,255,0.18);">${d.disposition}</span>`);
+    rows.append("td").html(d => `${d.functional} / ${d.technical}`);
+    rows.append("td").html(d => `<div>${d.assessmentDate || "—"}</div><div class="small muted">${d.assessmentId || ""}</div>`);
+  }
+
+  // -----------------------------
+  // KPIs
+  // -----------------------------
+  function renderKpis(filteredPoints) {
+    const kpis = d3.select("#kpis");
+    const total = filteredPoints.length;
+    const migrate = filteredPoints.filter(p => p.disposition.toLowerCase() === "migrate").length;
+    const eliminate = filteredPoints.filter(p => p.disposition.toLowerCase() === "eliminate").length;
+
+    kpis.html("");
+    const items = [
+      { label: "Applications shown", value: total },
+      { label: "Migrate candidates", value: migrate },
+      { label: "Eliminate candidates", value: eliminate }
+    ];
+    items.forEach(it => {
+      const box = kpis.append("div").attr("class","box");
+      box.append("div").attr("class","v").text(it.value);
+      box.append("div").attr("class","l").text(it.label);
+    });
+  }
+
+  // -----------------------------
+  // Main render function (chart + legend + table + KPIs)
+  // -----------------------------
+  let selected = null;
+
+  function render() {
+    const filtered = points.filter(p => active.has(p.disposition));
+
+    // Clear SVG and size it with viewBox for responsiveness
+    svg.selectAll("*").remove();
+    const width = svg.node().clientWidth;
+    const height = svg.node().clientHeight;
+
+    const margin = { top: 36, right: 26, bottom: 52, left: 62 };
+    const innerW = width - margin.left - margin.right;
+    const innerH = height - margin.top - margin.bottom;
+
+    const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+    // Scales: functional fit on X, technical fit on Y
+    const x = d3.scaleLinear().domain([scaleMin, scaleMax]).range([0, innerW]);
+    const y = d3.scaleLinear().domain([scaleMin, scaleMax]).range([innerH, 0]);
+
+    // Grid
+    const xAxis = d3.axisBottom(x).ticks(scaleMax - scaleMin + 1).tickFormat(d3.format("d"));
+    const yAxis = d3.axisLeft(y).ticks(scaleMax - scaleMin + 1).tickFormat(d3.format("d"));
+
+    g.append("g")
+      .attr("class","grid")
+      .call(d3.axisLeft(y).ticks(scaleMax - scaleMin + 1).tickSize(-innerW).tickFormat(""))
+      .selectAll("line").attr("stroke-opacity", 0.35);
+
+    g.append("g")
+      .attr("class","grid")
+      .attr("transform", `translate(0,${innerH})`)
+      .call(d3.axisBottom(x).ticks(scaleMax - scaleMin + 1).tickSize(-innerH).tickFormat(""))
+      .selectAll("line").attr("stroke-opacity", 0.35);
+
+    // Threshold lines (boundary at threshold - 0.5 for discrete scores)
+    const boundary = highThreshold - 0.5;
+    g.append("line")
+      .attr("x1", x(boundary)).attr("x2", x(boundary))
+      .attr("y1", 0).attr("y2", innerH)
+      .attr("stroke", "rgba(255,255,255,0.22)")
+      .attr("stroke-width", 1);
+
+    g.append("line")
+      .attr("x1", 0).attr("x2", innerW)
+      .attr("y1", y(boundary)).attr("y2", y(boundary))
+      .attr("stroke", "rgba(255,255,255,0.22)")
+      .attr("stroke-width", 1);
+
+    // Axes
+    g.append("g")
+      .attr("class","axis")
+      .attr("transform", `translate(0,${innerH})`)
+      .call(xAxis);
+
+    g.append("g")
+      .attr("class","axis")
+      .call(yAxis);
+
+    // Axis labels
+    g.append("text")
+      .attr("x", innerW / 2)
+      .attr("y", innerH + 40)
+      .attr("text-anchor", "middle")
+      .attr("fill", "var(--muted)")
+      .style("font-size", "12px")
+      .text("Functional fit (low → high)");
+
+    g.append("text")
+      .attr("transform", "rotate(-90)")
+      .attr("x", -innerH / 2)
+      .attr("y", -44)
+      .attr("text-anchor", "middle")
+      .attr("fill", "var(--muted)")
+      .style("font-size", "12px")
+      .text("Technical fit (low → high)");
+
+    // Quadrant labels
+    const qPad = 10;
+    g.append("text").attr("class","quadrant-label")
+      .attr("x", x(boundary) + qPad).attr("y", y(boundary) - qPad)
+      .text("INVEST");
+
+    g.append("text").attr("class","quadrant-label")
+      .attr("x", x(boundary) + qPad).attr("y", innerH - qPad)
+      .text("MIGRATE");
+
+    g.append("text").attr("class","quadrant-label")
+      .attr("x", 8).attr("y", y(boundary) - qPad)
+      .text("TOLERATE");
+
+    g.append("text").attr("class","quadrant-label")
+      .attr("x", 8).attr("y", innerH - qPad)
+      .text("ELIMINATE");
+
+    // Points
+    const circles = g.selectAll("circle")
+      .data(filtered, d => d.id)
+      .enter()
+      .append("circle")
+      .attr("cx", d => x(d.functional))
+      .attr("cy", d => y(d.technical))
+      .attr("r", 7)
+      .attr("fill", d => color(d.disposition))
+      .attr("stroke", d => (d.id === selected ? "rgba(125,211,252,0.9)" : "rgba(255,255,255,0.20)"))
+      .attr("stroke-width", d => (d.id === selected ? 2.5 : 1.0))
+      .style("cursor", "pointer")
+      .on("mousemove", (event, d) => {
+        showTooltip(event, d);
+      })
+      .on("mouseleave", hideTooltip)
+      .on("click", (event, d) => {
+        selected = d.id;
+        render(); // re-render strokes
+      });
+
+    // Labels (optional - only if few points)
+    if (filtered.length <= 12) {
+      g.selectAll("text.point-label")
+        .data(filtered, d => d.id)
+        .enter()
+        .append("text")
+        .attr("class","point-label")
+        .attr("x", d => x(d.functional) + 10)
+        .attr("y", d => y(d.technical) + 4)
+        .attr("fill", "rgba(230,237,243,0.78)")
+        .style("font-size", "11px")
+        .text(d => d.label);
+    }
+
+    // Footer note
+    svg.append("text")
+      .attr("x", 12)
+      .attr("y", 18)
+      .attr("fill", "var(--muted)")
+      .style("font-size", "12px")
+      .text(`Threshold HIGH ≥ ${highThreshold} (boundary at ${boundary}). Data: latest assessment per application.`);
+
+    renderLegend();
+    renderKpis(filtered);
+    renderTable(filtered, selected);
+  }
+
+  window.addEventListener("resize", () => render());
+  document.addEventListener("mousemove", (e) => {
+    if (tooltip.style("opacity") === "1") moveTooltip(e);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

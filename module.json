@@ -1,0 +1,187 @@
+{
+  "id": "meta-frameworks",
+  "requires": [
+    "meta-core",
+    "meta-extensions"
+  ],
+  "assets": [
+    {
+      "file": "4plus1/4plus1-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/4plus1/deliverable-templates#"
+    },
+    {
+      "file": "4plus1/4plus1-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/4plus1/metamodel#"
+    },
+    {
+      "file": "4plus1/4plus1-tax.ttl",
+      "namespace": "https://meta.linked.archi/4plus1#"
+    },
+    {
+      "file": "4plus1/4plus1-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/4plus1/viewpoints#"
+    },
+    {
+      "file": "TIME/time-derivation.ttl",
+      "namespace": "https://meta.linked.archi/time-framework/derivation#"
+    },
+    {
+      "file": "TIME/time-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/time-framework/metamodel#"
+    },
+    {
+      "file": "TIME/time-onto.ttl",
+      "namespace": "https://meta.linked.archi/time-framework/onto#"
+    },
+    {
+      "file": "TIME/time-shapes.ttl",
+      "namespace": "https://meta.linked.archi/time-framework/shapes#"
+    },
+    {
+      "file": "TIME/time-tax.ttl",
+      "namespace": "https://meta.linked.archi/time-framework/tax#"
+    },
+    {
+      "file": "admit/admit-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/admit/metamodel#"
+    },
+    {
+      "file": "admit/admit-onto.ttl",
+      "namespace": "https://meta.linked.archi/admit/onto#"
+    },
+    {
+      "file": "admit/admit-tax.ttl",
+      "namespace": "https://meta.linked.archi/admit/tax#"
+    },
+    {
+      "file": "atam/atam-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/atam/metamodel#"
+    },
+    {
+      "file": "atam/atam-onto.ttl",
+      "namespace": "https://meta.linked.archi/atam/onto#"
+    },
+    {
+      "file": "atam/atam-shapes.ttl",
+      "namespace": "https://meta.linked.archi/atam/shapes#"
+    },
+    {
+      "file": "atam/atam-tax.ttl",
+      "namespace": "https://meta.linked.archi/atam/tax#"
+    },
+    {
+      "file": "dodaf/dodaf-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/dodaf/metamodel#"
+    },
+    {
+      "file": "dodaf/dodaf-onto.ttl",
+      "namespace": "https://meta.linked.archi/dodaf/onto#"
+    },
+    {
+      "file": "dodaf/dodaf-shapes.ttl",
+      "namespace": "https://meta.linked.archi/dodaf/shapes#"
+    },
+    {
+      "file": "dodaf/dodaf-tax.ttl",
+      "namespace": "https://meta.linked.archi/dodaf/tax#"
+    },
+    {
+      "file": "dodaf/dodaf-vp.ttl",
+      "namespace": "https://meta.linked.archi/dodaf/viewpoints#"
+    },
+    {
+      "file": "eaonapage/eaonapage-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/deliverable-templates#"
+    },
+    {
+      "file": "eaonapage/eaonapage-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/metamodel#"
+    },
+    {
+      "file": "eaonapage/eaonapage-onto.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/onto#"
+    },
+    {
+      "file": "eaonapage/eaonapage-shapes.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/shapes#"
+    },
+    {
+      "file": "eaonapage/eaonapage-tax.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/tax#"
+    },
+    {
+      "file": "eaonapage/eaonapage-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/eaonapage/viewpoints#"
+    },
+    {
+      "file": "platform-design/pd-tax.ttl",
+      "namespace": "https://meta.linked.archi/platform-design#"
+    },
+    {
+      "file": "tech-radar/tech-radar-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/tech-radar/metamodel#"
+    },
+    {
+      "file": "tech-radar/tech-radar-onto.ttl",
+      "namespace": "https://meta.linked.archi/tech-radar/onto#"
+    },
+    {
+      "file": "tech-radar/tech-radar-shapes.ttl",
+      "namespace": "https://meta.linked.archi/tech-radar/shapes#"
+    },
+    {
+      "file": "tech-radar/tech-radar-tax.ttl",
+      "namespace": "https://meta.linked.archi/tech-radar/tax#"
+    },
+    {
+      "file": "uaf/uaf-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/uaf/metamodel#"
+    },
+    {
+      "file": "uaf/uaf-onto.ttl",
+      "namespace": "https://meta.linked.archi/uaf/onto#"
+    },
+    {
+      "file": "uaf/uaf-shapes.ttl",
+      "namespace": "https://meta.linked.archi/uaf/shapes#"
+    },
+    {
+      "file": "uaf/uaf-tax.ttl",
+      "namespace": "https://meta.linked.archi/uaf/tax#"
+    },
+    {
+      "file": "uaf/uaf-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/uaf/viewpoints#"
+    },
+    {
+      "file": "zachman/zachman-deliverable-templates.ttl",
+      "namespace": "https://meta.linked.archi/zachman/deliverable-templates#"
+    },
+    {
+      "file": "zachman/zachman-metamodel.ttl",
+      "namespace": "https://meta.linked.archi/zachman/metamodel#"
+    },
+    {
+      "file": "zachman/zachman-onto.ttl",
+      "namespace": "https://meta.linked.archi/zachman/onto#"
+    },
+    {
+      "file": "zachman/zachman-shapes.ttl",
+      "namespace": "https://meta.linked.archi/zachman/shapes#"
+    },
+    {
+      "file": "zachman/zachman-tax.ttl",
+      "namespace": "https://meta.linked.archi/zachman/tax#"
+    },
+    {
+      "file": "zachman/zachman-viewpoints.ttl",
+      "namespace": "https://meta.linked.archi/zachman/viewpoints#"
+    }
+  ],
+  "staticAssets": [],
+  "files": [
+    "TIME/examples/time-framework-d3-demo.html",
+    "TIME/examples/time-framework-example-data.jsonld",
+    "TIME/examples/time-framework-negative-fixture.ttl"
+  ]
+}

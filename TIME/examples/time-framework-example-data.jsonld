@@ -1,0 +1,367 @@
+{
+  "@context": {
+    "timefw": "https://meta.linked.archi/time-framework/onto#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+    "ex": "https://example.org/id/",
+    "label": "rdfs:label",
+    "type": "@type",
+    "id": "@id"
+  },
+  "@graph": [
+    {
+      "@id": "ex:Model_Time_1to5_High4",
+      "@type": "timefw:TimeAssessmentModel",
+      "label": "TIME scoring model (1..5, HIGH >= 4)",
+      "timefw:scaleMin": 1,
+      "timefw:scaleMax": 5,
+      "timefw:highThreshold": 4
+    },
+    {
+      "@id": "ex:JordanSmith",
+      "@type": "timefw:Person",
+      "label": "Jordan Smith",
+      "timefw:email": "jordan.smith@example.org"
+    },
+    {
+      "@id": "ex:PriyaNair",
+      "@type": "timefw:Person",
+      "label": "Priya Nair",
+      "timefw:email": "priya.nair@example.org"
+    },
+    {
+      "@id": "ex:AndreMuller",
+      "@type": "timefw:Person",
+      "label": "Andr\u00e9 M\u00fcller",
+      "timefw:email": "andre.muller@example.org"
+    },
+    {
+      "@id": "ex:Cap_CRM",
+      "@type": "timefw:BusinessCapability",
+      "label": "Customer Relationship Management"
+    },
+    {
+      "@id": "ex:Cap_Finance",
+      "@type": "timefw:BusinessCapability",
+      "label": "Financial Management"
+    },
+    {
+      "@id": "ex:Cap_HR",
+      "@type": "timefw:BusinessCapability",
+      "label": "Human Resources"
+    },
+    {
+      "@id": "ex:Cap_Analytics",
+      "@type": "timefw:BusinessCapability",
+      "label": "Analytics & Reporting"
+    },
+    {
+      "@id": "ex:Cap_Collab",
+      "@type": "timefw:BusinessCapability",
+      "label": "Collaboration & Messaging"
+    },
+    {
+      "@id": "ex:Tech_OracleDB",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Oracle Database"
+    },
+    {
+      "@id": "ex:Tech_Kafka",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Apache Kafka"
+    },
+    {
+      "@id": "ex:Tech_SAP_S4",
+      "@type": "timefw:TechnologyComponent",
+      "label": "SAP S/4HANA"
+    },
+    {
+      "@id": "ex:Tech_M365",
+      "@type": "timefw:TechnologyComponent",
+      "label": "Microsoft 365"
+    },
+    {
+      "@id": "ex:App_LegacyCRM",
+      "@type": "timefw:Application",
+      "label": "Legacy CRM",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_CRM"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_LegacyCRM_2025_12_01"
+      ]
+    },
+    {
+      "@id": "ex:App_FinanceERP",
+      "@type": "timefw:Application",
+      "label": "Finance ERP",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Finance"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_SAP_S4"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_FinanceERP_2025_11_15"
+      ]
+    },
+    {
+      "@id": "ex:App_DocumentArchive",
+      "@type": "timefw:Application",
+      "label": "Document Archive",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Collab"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_M365"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_DocumentArchive_2025_10_10"
+      ]
+    },
+    {
+      "@id": "ex:App_OldHRPortal",
+      "@type": "timefw:Application",
+      "label": "Old HR Portal",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_HR"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_OldHRPortal_2025_09_30"
+      ]
+    },
+    {
+      "@id": "ex:App_DataWarehouse",
+      "@type": "timefw:Application",
+      "label": "Enterprise Data Warehouse",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_DataWarehouse_2025_12_20"
+      ]
+    },
+    {
+      "@id": "ex:App_ReportingTool",
+      "@type": "timefw:Application",
+      "label": "Legacy Reporting Tool",
+      "timefw:businessOwner": "ex:JordanSmith",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_OracleDB"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_ReportingTool_2025_08_18"
+      ]
+    },
+    {
+      "@id": "ex:App_IntegrationBroker",
+      "@type": "timefw:Application",
+      "label": "Integration Broker",
+      "timefw:businessOwner": "ex:PriyaNair",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Analytics",
+        "ex:Cap_CRM"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_Kafka"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_IntegrationBroker_2025_12_05"
+      ]
+    },
+    {
+      "@id": "ex:App_EmailGateway",
+      "@type": "timefw:Application",
+      "label": "Email Gateway",
+      "timefw:businessOwner": "ex:AndreMuller",
+      "timefw:itOwner": "ex:PriyaNair",
+      "timefw:supportsCapability": [
+        "ex:Cap_Collab"
+      ],
+      "timefw:usesTechnologyComponent": [
+        "ex:Tech_M365"
+      ],
+      "timefw:hasFitAssessment": [
+        "ex:Assess_EmailGateway_2025_11_01"
+      ]
+    },
+    {
+      "@id": "ex:Assess_LegacyCRM_2025_12_01",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_LegacyCRM",
+      "timefw:assessmentDate": "2025-12-01",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Migrate",
+      "timefw:rationale": "Business-critical CRM, but platform is end-of-life and operational risk is high.",
+      "timefw:hasEvidence": [
+        "ex:Ev_CRM_VendorEOL"
+      ]
+    },
+    {
+      "@id": "ex:Ev_CRM_VendorEOL",
+      "@type": "timefw:Evidence",
+      "label": "Vendor EOL notice",
+      "timefw:evidenceType": "timefw:VendorRoadmap",
+      "timefw:referenceURI": "https://example.org/evidence/vendor-eol-crm",
+      "timefw:sourceSystem": "Vendor Portal"
+    },
+    {
+      "@id": "ex:Assess_FinanceERP_2025_11_15",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_FinanceERP",
+      "timefw:assessmentDate": "2025-11-15",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 5,
+      "timefw:technicalFitScore": 5,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Invest",
+      "timefw:rationale": "Strategic core system with strong vendor support and stable operations."
+    },
+    {
+      "@id": "ex:Assess_DocumentArchive_2025_10_10",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_DocumentArchive",
+      "timefw:assessmentDate": "2025-10-10",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 2,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 4,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Tolerate",
+      "timefw:rationale": "Technically modern and low-risk, but usage is limited; avoid further customization."
+    },
+    {
+      "@id": "ex:Assess_OldHRPortal_2025_09_30",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_OldHRPortal",
+      "timefw:assessmentDate": "2025-09-30",
+      "timefw:assessor": "ex:AndreMuller",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 2,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Eliminate",
+      "timefw:rationale": "Low adoption and poor technical posture; plan retirement and data migration.",
+      "timefw:hasEvidence": [
+        "ex:Ev_HR_UsageMetrics"
+      ]
+    },
+    {
+      "@id": "ex:Ev_HR_UsageMetrics",
+      "@type": "timefw:Evidence",
+      "label": "Usage metrics dashboard",
+      "timefw:evidenceType": "timefw:OperationsMetrics",
+      "timefw:referenceURI": "https://example.org/evidence/hr-usage-metrics",
+      "timefw:sourceSystem": "Observability"
+    },
+    {
+      "@id": "ex:Assess_DataWarehouse_2025_12_20",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_DataWarehouse",
+      "timefw:assessmentDate": "2025-12-20",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Invest",
+      "timefw:rationale": "Enables enterprise analytics; technical posture is strong, but cost requires optimization focus."
+    },
+    {
+      "@id": "ex:Assess_ReportingTool_2025_08_18",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_ReportingTool",
+      "timefw:assessmentDate": "2025-08-18",
+      "timefw:assessor": "ex:JordanSmith",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 3,
+      "timefw:technicalFitScore": 2,
+      "timefw:costFitScore": 2,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Eliminate",
+      "timefw:rationale": "Overlaps with EDW capability; weak supportability; retire after migration to standard BI stack."
+    },
+    {
+      "@id": "ex:Assess_IntegrationBroker_2025_12_05",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_IntegrationBroker",
+      "timefw:assessmentDate": "2025-12-05",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 4,
+      "timefw:technicalFitScore": 3,
+      "timefw:costFitScore": 3,
+      "timefw:functionalFitRating": "timefw:High",
+      "timefw:technicalFitRating": "timefw:Low",
+      "timefw:timeDisposition": "timefw:Migrate",
+      "timefw:rationale": "High business dependency; reliability concerns and scaling constraints; replatform to managed integration.",
+      "timefw:hasEvidence": [
+        "ex:Ev_Int_Incidents"
+      ]
+    },
+    {
+      "@id": "ex:Ev_Int_Incidents",
+      "@type": "timefw:Evidence",
+      "label": "Incident trend report",
+      "timefw:evidenceType": "timefw:OperationsMetrics",
+      "timefw:referenceURI": "https://example.org/evidence/integration-incidents",
+      "timefw:sourceSystem": "ITSM"
+    },
+    {
+      "@id": "ex:Assess_EmailGateway_2025_11_01",
+      "@type": "timefw:FitAssessment",
+      "timefw:assessedApplication": "ex:App_EmailGateway",
+      "timefw:assessmentDate": "2025-11-01",
+      "timefw:assessor": "ex:PriyaNair",
+      "timefw:usesAssessmentModel": "ex:Model_Time_1to5_High4",
+      "timefw:functionalFitScore": 3,
+      "timefw:technicalFitScore": 4,
+      "timefw:costFitScore": 4,
+      "timefw:functionalFitRating": "timefw:Low",
+      "timefw:technicalFitRating": "timefw:High",
+      "timefw:timeDisposition": "timefw:Tolerate",
+      "timefw:rationale": "Technically stable; functional differentiation is limited due to standard M365 features."
+    }
+  ]
+}

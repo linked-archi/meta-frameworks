@@ -1,0 +1,66 @@
+@prefix timefw: <https://meta.linked.archi/time-framework/onto#> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:     <https://example.org/test/negative#> .
+
+## ═══════════════════════════════════════════════════════════════════════════════
+## Negative test fixtures for TIME SHACL validation
+##
+## These instances are INTENTIONALLY INVALID. They should produce sh:Violation
+## when validated against time-shapes.ttl. Used for regression testing.
+## ═══════════════════════════════════════════════════════════════════════════════
+
+
+## ---------------------------------------------------------------------------
+## FIXTURE 1: Disposition contradicts ratings
+## functionalFitRating=High + technicalFitRating=High → should be Invest
+## but timeDisposition is Eliminate → MUST violate consistency guard
+## ---------------------------------------------------------------------------
+
+ex:App_Inconsistent a timefw:Application ;
+    skos:prefLabel "Inconsistent Test Application"@en ;
+    timefw:hasFitAssessment ex:Assess_Inconsistent .
+
+ex:Assess_Inconsistent a timefw:FitAssessment ;
+    timefw:assessedApplication ex:App_Inconsistent ;
+    timefw:assessmentDate "2026-06-25"^^xsd:date ;
+    timefw:functionalFitRating timefw:High ;
+    timefw:technicalFitRating timefw:High ;
+    timefw:timeDisposition timefw:Eliminate ;
+    timefw:rationale "This is intentionally inconsistent for testing."@en .
+
+
+## ---------------------------------------------------------------------------
+## FIXTURE 2: Migrate ratings with Tolerate disposition
+## functionalFitRating=High + technicalFitRating=Low → should be Migrate
+## but timeDisposition is Tolerate → MUST violate consistency guard
+## ---------------------------------------------------------------------------
+
+ex:App_MigrateAsTolerate a timefw:Application ;
+    skos:prefLabel "Migrate-as-Tolerate Test Application"@en ;
+    timefw:hasFitAssessment ex:Assess_MigrateAsTolerate .
+
+ex:Assess_MigrateAsTolerate a timefw:FitAssessment ;
+    timefw:assessedApplication ex:App_MigrateAsTolerate ;
+    timefw:assessmentDate "2026-06-25"^^xsd:date ;
+    timefw:functionalFitRating timefw:High ;
+    timefw:technicalFitRating timefw:Low ;
+    timefw:timeDisposition timefw:Tolerate ;
+    timefw:rationale "This is intentionally inconsistent for testing."@en .
+
+
+## ---------------------------------------------------------------------------
+## FIXTURE 3 (POSITIVE): Disposition without ratings — MUST PASS
+## Assessments that only state disposition without ratings are valid.
+## The consistency guard fires only when both ratings are present.
+## ---------------------------------------------------------------------------
+
+ex:App_DispositionOnly a timefw:Application ;
+    skos:prefLabel "Disposition-Only Test Application"@en ;
+    timefw:hasFitAssessment ex:Assess_DispositionOnly .
+
+ex:Assess_DispositionOnly a timefw:FitAssessment ;
+    timefw:assessedApplication ex:App_DispositionOnly ;
+    timefw:assessmentDate "2026-06-25"^^xsd:date ;
+    timefw:timeDisposition timefw:Migrate ;
+    timefw:rationale "Manual governance decision without numeric scoring."@en .
