@@ -59,7 +59,13 @@
     },
     {
       "file": "atam/atam-onto.ttl",
-      "namespace": "https://meta.linked.archi/atam/onto#"
+      "namespace": "https://meta.linked.archi/atam/onto#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "atam/versions/0.1.0/atam-onto.ttl"
+        }
+      ]
     },
     {
       "file": "atam/atam-shapes.ttl",
@@ -115,7 +121,14 @@
     },
     {
       "file": "platform-design/pd-tax.ttl",
-      "namespace": "https://meta.linked.archi/platform-design#"
+      "namespace": "https://meta.linked.archi/platform-design#",
+      "previousVersions": [
+        {
+          "version": "0.1.0",
+          "file": "platform-design/versions/0.1.0/pd-tax.ttl",
+          "namespace": "https://meta.linked.archi/vocab/platformdesign#"
+        }
+      ]
     },
     {
       "file": "tech-radar/tech-radar-metamodel.ttl",
