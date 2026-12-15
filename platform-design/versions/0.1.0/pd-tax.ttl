@@ -1,0 +1,150 @@
+# Version 0.1.0 as published, with one line added: the rdf: prefix it uses was not declared.
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix bibo:    <http://purl.org/ontology/bibo/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix cc:      <http://creativecommons.org/ns#> .
+@prefix :        <https://meta.linked.archi/vocab/platformdesign#> .
+
+<https://meta.linked.archi/vocab/platformdesign#>
+    rdf:type                      owl:Ontology ;
+    cc:license                    "http://creativecommons.org/licenses/by/4.0/" ;
+    vann:preferredNamespaceUri    "https://meta.linked.archi/vocab/platformdesign#" ;
+    vann:preferredNamespacePrefix "platd" ;
+    dc:title                      "Platform Design Taxonomy"@en ;
+    dc:description                "SKOS taxonomy for platform design concepts."@en ;
+    dcterms:created               "2020-07-27"^^xsd:date ;
+    dcterms:modified              "2026-04-12"^^xsd:date ;
+    dc:publisher                  "Linked.Archi"@en, <https://linked.archi> ;
+    bibo:status                   "draft" ;
+    owl:versionInfo               "0.1.0"@en ;
+.
+
+:PlatformDesignScheme
+    a                skos:ConceptScheme ;
+    skos:prefLabel   "Platform Design"@en ;
+    skos:hasTopConcept :stakeholder, :asset, :capability, :story, :need, :solution,
+                       :touchpoint, :value, :compensation, :channel ;
+.
+
+:stakeholder
+    a              skos:Concept ;
+    skos:prefLabel "Stakeholder"@en ;
+    skos:definition "An entity that participates in or is affected by the platform ecosystem."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:role
+    a              skos:Concept ;
+    skos:prefLabel "Role"@en ;
+    skos:definition "A role played by a stakeholder in the platform."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:consumer
+    a              skos:Concept ;
+    skos:prefLabel "Consumer"@en ;
+    skos:definition "A stakeholder that consumes value from the platform."@en ;
+    skos:broader   :stakeholder ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:producer
+    a              skos:Concept ;
+    skos:prefLabel "Producer"@en ;
+    skos:definition "A stakeholder that creates and provides value on the platform."@en ;
+    skos:broader   :stakeholder ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:enabler
+    a              skos:Concept ;
+    skos:prefLabel "Enabler"@en ;
+    skos:definition "A stakeholder that facilitates interactions between producers and consumers."@en ;
+    skos:broader   :stakeholder ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:keystone
+    a              skos:Concept ;
+    skos:prefLabel "Keystone"@en ;
+    skos:definition "The central stakeholder that governs and orchestrates the platform ecosystem."@en ;
+    skos:broader   :stakeholder ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:indirect
+    a              skos:Concept ;
+    skos:prefLabel "Indirect Stakeholder"@en ;
+    skos:definition "A stakeholder outside the direct platform interaction but affected by it."@en ;
+    skos:broader   :stakeholder ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:asset
+    a              skos:Concept ;
+    skos:prefLabel "Asset"@en ;
+    skos:definition "A resource or capability that creates value within the platform."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:capability
+    a              skos:Concept ;
+    skos:prefLabel "Capability"@en ;
+    skos:definition "An ability that the platform provides to its stakeholders."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:story
+    a              skos:Concept ;
+    skos:prefLabel "Story"@en ;
+    skos:definition "A narrative describing a stakeholder interaction with the platform."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:need
+    a              skos:Concept ;
+    skos:prefLabel "Need"@en ;
+    skos:definition "A requirement or desire of a stakeholder that the platform addresses."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:solution
+    a              skos:Concept ;
+    skos:prefLabel "Solution"@en ;
+    skos:definition "A platform offering that addresses a stakeholder need."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:touchpoint
+    a              skos:Concept ;
+    skos:prefLabel "Touchpoint"@en ;
+    skos:definition "A point of interaction between a stakeholder and the platform."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:value
+    a              skos:Concept ;
+    skos:prefLabel "Value"@en ;
+    skos:definition "The benefit exchanged through a platform transaction."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:compensation
+    a              skos:Concept ;
+    skos:prefLabel "Compensation"@en ;
+    skos:definition "The return or payment received in exchange for value provided."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
+
+:channel
+    a              skos:Concept ;
+    skos:prefLabel "Channel"@en ;
+    skos:definition "A medium through which platform interactions occur."@en ;
+    skos:inScheme  :PlatformDesignScheme ;
+.
