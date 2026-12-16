@@ -17,4 +17,6 @@ RDF representations of architecture frameworks and classification schemes. Each 
 
 [`module.json`](module.json) lists the published RDF namespaces and module dependencies. The [TIME examples](TIME/examples/) include a browser demo, synthetic assessment data, and a negative SHACL fixture.
 
+Changes follow the [contributor rules](https://github.com/linked-archi/meta-index/blob/main/AGENTS.md) of `meta-index`, which validates these files and builds [meta.linked.archi](https://meta.linked.archi/) from them.
+
 The sources carry their own licence declarations where provided. The [UAF guide](uaf/README.md) records its trademark and licence notices. Framework names and cited material retain their respective rights.
