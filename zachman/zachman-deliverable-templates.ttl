@@ -26,7 +26,7 @@ EA Artifact Coverage Report that queries the knowledge graph for artifacts
 classified by Zachman perspective and interrogative (or directly by cell),
 identifies gaps, and generates a coverage matrix.'''@en ;
     dcterms:created               "2026-02-17"^^xsd:date ;
-    dcterms:modified              "2026-02-17"^^xsd:date ;
+    dcterms:modified              "2026-12-16"^^xsd:date ;
     dcterms:creator               "Kalin Maldzhanski" ;
     dcterms:publisher             "Linked.Archi"@en, <https://linked.archi> ;
     owl:versionIRI                <https://meta.linked.archi/zachman/deliverable-templates/0.3.0#> ;
@@ -72,10 +72,10 @@ SELECT ?perspective ?perspLabel ?interrogative ?intLabel
 WHERE {
     ?perspective skos:broader zachtax:Perspective ;
                  skos:prefLabel ?perspLabel ;
-                 zachtax:rowOrder ?rowOrd .
+                 zach:rowOrder ?rowOrd .
     ?interrogative skos:broader zachtax:Aspect ;
                    skos:prefLabel ?intLabel ;
-                   zachtax:columnOrder ?colOrd .
+                   zach:columnOrder ?colOrd .
     OPTIONAL {
         {
             # Axis-level classification
@@ -109,10 +109,10 @@ SELECT ?perspective ?perspLabel ?interrogative ?intLabel ?cellLabel
 WHERE {
     ?perspective skos:broader zachtax:Perspective ;
                  skos:prefLabel ?perspLabel ;
-                 zachtax:rowOrder ?rowOrd .
+                 zach:rowOrder ?rowOrd .
     ?interrogative skos:broader zachtax:Aspect ;
                    skos:prefLabel ?intLabel ;
-                   zachtax:columnOrder ?colOrd .
+                   zach:columnOrder ?colOrd .
     ?cell skos:broader zachtax:Cell ;
           zach:hasAspect ?interrogative ;
           zach:hasPerspective ?perspective ;
@@ -137,7 +137,7 @@ PREFIX zachtax: <https://meta.linked.archi/zachman/tax#>
 PREFIX arch: <https://meta.linked.archi/core#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?perspective ?perspLabel ?artifact ?artifactLabel ?interrogative ?intLabel
+SELECT DISTINCT ?perspective ?perspLabel ?artifact ?artifactLabel ?interrogative ?intLabel
 WHERE {
     {
         ?artifact arch:viewpointCoversAspect ?interrogative ;
@@ -152,10 +152,10 @@ WHERE {
     }
     ?perspective skos:broader zachtax:Perspective ;
                  skos:prefLabel ?perspLabel ;
-                 zachtax:rowOrder ?rowOrd .
+                 zach:rowOrder ?rowOrd .
     ?interrogative skos:broader zachtax:Aspect ;
                    skos:prefLabel ?intLabel ;
-                   zachtax:columnOrder ?colOrd .
+                   zach:columnOrder ?colOrd .
 }
 ORDER BY ?rowOrd ?colOrd ?artifactLabel
 """^^xsd:string .
@@ -206,9 +206,9 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?transformation ?transLabel (COUNT(DISTINCT ?artifact) AS ?count)
 WHERE {
     ?perspective skos:broader zachtax:Perspective ;
-                 zach:hasPerspective ?transformation .
-    ?transformation skos:prefLabel ?transLabel ;
-                    zachtax:rowOrder ?rowOrd .
+                 zach:rowOrder ?rowOrd ;
+                 zach:relatedModelType ?transformation .
+    ?transformation skos:prefLabel ?transLabel .
     OPTIONAL {
         {
             ?artifact arch:viewpointAddressesPerspective ?perspective .
